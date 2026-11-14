@@ -2,7 +2,7 @@
 
 **项目位置**: `E:\work\my-portfolio`
 **创建日期**: 2024-01-16
-**最近更新**: 2026-06-08（新增 Power BI PL-300 互动题库 + 项目卫生清理）
+**最近更新**: 2026-11-14（恢复 10 篇 ERP 学习文章 + README / PROJECT_SUMMARY 对齐）
 **技术栈**: Next.js 16（App Router / Turbopack）+ React 19 + TypeScript 5 + Tailwind CSS 4
 
 ---
@@ -28,9 +28,18 @@
 | `/courses` | `src/app/courses/page.tsx` | 课程推荐 |
 | `/about` | `src/app/about/page.tsx` | 关于页（含微信二维码） |
 | `/contact` | `src/app/contact/page.tsx` | 联系我 |
+| `/admin` | `src/app/admin/page.tsx` | 后台仪表盘（StatCard + RecentPostsTable） |
+| `/admin/login` | `src/app/admin/login/page.tsx` | 后台登录页（GitHub OAuth） |
+| `/api/auth/[...nextauth]` | `src/app/api/auth/[...nextauth]/route.ts` | NextAuth 鉴权路由（GitHub Provider + 单账号白名单） |
 
 ### 3. 核心组件
 - **Navbar**（`src/components/Navbar.tsx`）：顶部固定导航（毛玻璃 + 暗色模式）
+- **NavDropdown**（`src/components/NavDropdown.tsx`）：导航下拉菜单（点击外部自动关闭）
+- **ReadingToolbar**（`src/components/ReadingToolbar.tsx`）：文章阅读工具条（回到顶部 / 复制全文 / 主题检测）
+- **AdminNav**（`src/components/AdminNav.tsx`）：后台顶部导航（含退出登录）
+- **StatCard**（`src/components/admin/StatCard.tsx`）：后台统计卡片
+- **RecentPostsTable**（`src/components/admin/RecentPostsTable.tsx`）：后台最近文章表格（按分类配色）
+- **Middleware**（`src/middleware.ts`）：NextAuth 中间件，保护 `/admin/*`（未登录跳登录页）
 - **PL-300 Quiz**（`src/app/academy/pl300-quiz/quiz.tsx`）：客户端互动组件（4 模式 + 2 维筛选 + localStorage 持久化）
 - **YecaiRenderer**（`src/app/academy/yecai/[slug]/render.tsx`）：结构化内容块渲染器
 
@@ -43,7 +52,7 @@
 | 业财融合元数据 | `src/lib/finance-biz.ts` | 模块/专题索引、标签 |
 | 课程数据 | `src/lib/courses.ts` | 精选课程 |
 | 工具数据 | `src/lib/tools.ts` | 自研工具下载信息 |
-| **PL-300 题库** | **`src/data/pl300-questions.json`（270 道）** | **由 `scripts/parse-pl300-html.py` 抽取** |
+| **PL-300 题库** | **`src/data/pl300-questions.json`（180 道）** | **由 `scripts/parse-pl300-html.py` 抽取后去重** |
 | **PL-300 类型 + 聚合** | **`src/data/pl300/{types,questions}.ts`** | **强类型 + 模块/难度统计** |
 
 ### 5. 部署
@@ -56,13 +65,13 @@
 
 | 项 | 值 |
 |---|---|
-| 题数 | **270 道**（原 HTML 全部保留，未做精简） |
-| 模块 | 数据准备 60 / 数据建模与 DAX 70 / 可视化与报表 55 / 部署与安全 55 / 综合实战模拟 30 |
-| 难度 | 初级 / 中级 / 三档可筛 |
+| 题数 | **180 道**（原始 HTML 抽取 270 道，去重后保留 180 道；原 HTML 含 90 道重复题） |
+| 模块 | 数据准备 40 / 数据建模与 DAX 45 / 可视化与分析 40 / 管理与安全 35 / 综合场景模拟 20 |
+| 难度 | 初级 24 / 中级 128 / 高级 28（三档可筛） |
 | 训练模式 | 章节训练 / 随机 60 题 / 错题本 / 收藏题 |
 | 持久化 | `localStorage` key `pl300-quiz-state-v1` |
 | 暗色模式 | 完整支持 |
-| 数据文件 | `src/data/pl300-questions.json`（约 162 KB） |
+| 数据文件 | `src/data/pl300-questions.json`（约 106 KB） |
 | 复现脚本 | `scripts/parse-pl300-html.py` |
 
 ---
@@ -76,6 +85,12 @@
 - ✅ 新增 `scripts/parse-pl300-html.py`（与 `src/data/pl300/questions.ts` 注释中的引用保持一致）
 - ✅ 重写 `README.md`（原为 Next.js 默认模板）
 - ✅ 更新 `PROJECT_SUMMARY.md`（本文件）
+
+2026-11-14 文档对齐：
+
+- ✅ 从 git 历史（`b75c265^`）字节级原样恢复 10 篇 ERP 学习文章（FI / CO / SD / PP / MM / PM / PS / QM / HR / EHS），博客文章数回到 24 篇
+- ✅ README / PROJECT_SUMMARY 的 PL-300 口径从 270 道订正为去重后的 180 道（题库体积订正为约 106 KB），模块与难度分布改为真实值
+- ✅ README / PROJECT_SUMMARY 补齐后台模块（`/admin`、`/admin/login`、NextAuth 路由、middleware、新组件、类型声明）
 
 ---
 
@@ -108,22 +123,38 @@ my-portfolio/
 │   │   │   └── pl300-quiz/
 │   │   │       ├── page.tsx
 │   │   │       └── quiz.tsx
+│   │   ├── admin/                 # 后台（GitHub OAuth 单人登录保护）
+│   │   │   ├── layout.tsx
+│   │   │   ├── login/
+│   │   │   └── page.tsx
+│   │   ├── api/
+│   │   │   └── auth/[...nextauth]/route.ts
 │   │   ├── contact/
 │   │   ├── courses/
+│   │   ├── erp/
 │   │   └── tools/
 │   ├── components/
-│   │   └── Navbar.tsx
+│   │   ├── Navbar.tsx
+│   │   ├── NavDropdown.tsx
+│   │   ├── ReadingToolbar.tsx
+│   │   ├── AdminNav.tsx
+│   │   └── admin/
+│   │       ├── StatCard.tsx
+│   │       └── RecentPostsTable.tsx
 │   ├── data/
 │   │   ├── pl300/
 │   │   │   ├── types.ts
 │   │   │   └── questions.ts
-│   │   ├── pl300-questions.json
+│   │   ├── pl300-questions.json   # 180 道题库
 │   │   └── yecai/                 # 19 个业财融合专题 + types + index
-│   └── lib/
-│       ├── blog.ts
-│       ├── courses.ts
-│       ├── finance-biz.ts
-│       └── tools.ts
+│   ├── lib/
+│   │   ├── blog.ts
+│   │   ├── courses.ts
+│   │   ├── finance-biz.ts
+│   │   └── tools.ts
+│   ├── types/
+│   │   └── next-auth.d.ts
+│   └── middleware.ts
 ├── package.json
 ├── tsconfig.json
 ├── next.config.ts
@@ -184,16 +215,23 @@ tags: ['Power BI', 'DAX']
 
 ## 📝 后续待办（可选）
 
+> 后台功能路线图详见 [`docs/admin-design.md`](./docs/admin-design.md)（P0–P7）。
+> 其中 **P0 鉴权**（NextAuth GitHub OAuth + `src/middleware.ts` 保护 `/admin/*`）与
+> **P6 仪表盘**（`StatCard` + `RecentPostsTable`）已落地，以下为剩余项。
+
 ### 高优先级
+- 后台文章 CRUD（P2）：新建 / 编辑 / 删除 + 提交 commit
 - 部署到 Vercel（手动从 GitHub 导入）
 
 ### 中优先级
+- Vercel Analytics 接入（P1）：后台首页展示 PV/UV
 - 联系表单接入 Formspree / Resend
 - Navbar 主题切换按钮
 - 各页面 SEO metadata 精细化
 
 ### 低优先级
-- 评论系统（Giscus）
+- 评论系统（Giscus，P3）
+- 后台访客卡片（P4）与系统设置编辑器（P5）
 - 数据分析（Umami）
 - PL-300 模拟考试限时模式
 

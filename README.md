@@ -27,15 +27,16 @@
 |---|---|---|
 | `/` | 首页（5 屏） | 主品牌 + 6 痛点 + 3 主线 + 工具矩阵 + 老炮简介 + 转化入口 |
 | `/academy` | 实战笔记 | 学习专区入口 + 24 篇 Markdown 文章（**主栏目**） |
-| `/academy/[slug]` | 文章详情 | 24 篇：AI/财务/前端/ERP 等 |
+| `/academy/[slug]` | 文章详情 | 24 篇：工具 / 学习 / 案例 / 感悟 |
 | `/academy/yecai` | 业财融合知识库（完整版） | 19 个完整专题，覆盖钻井→销售全流程 |
 | `/academy/yecai/[slug]` | 业财融合专题 | 钻井管理 / 采油 / 注水 / 稠油 / HSE / 储量 等 |
-| **`/academy/pl300-quiz`** | **Power BI PL-300 互动题库** | **270 道考点训练题，5 大模块，原题未精简** |
+| **`/academy/pl300-quiz`** | **Power BI PL-300 互动题库** | **180 道考点训练题（原始 270 道去重后保留），5 大模块** |
 | `/tools` | 工具箱 | 自研 AI 小工具下载（文档抽取 / 经营分析 / PBI 驾驶舱） |
 | `/erp` | ERP 学习站 | SAP FI/CO/PS/MM/PM 等模块与油田业务 |
 | `/courses` | 课程推荐 | 精选 AI 课程导流（**AI 共学副栏目**） |
 | `/about` | 关于我 | 个人履历 + 微信二维码 |
 | `/contact` | 联系我 | 联系方式 |
+| `/admin` | 后台仪表盘 | 单人后台（GitHub OAuth 单账号登录保护） |
 
 ---
 
@@ -47,7 +48,7 @@
 
 ## 🎯 Power BI PL-300 互动题库（最新功能）
 
-270 道题，按 PL-300 官方技能域整理，**原文未精简**。支持：
+180 道题，按 PL-300 官方技能域整理。原始 HTML 抽取共 270 道，去重后保留 **180 道**（原 HTML 含 90 道重复题）。支持：
 
 - ✅ **4 种训练模式**：章节训练 / 随机 60 题 / 错题本 / 收藏题
 - ✅ **2 维筛选**：5 大模块 × 3 档难度
@@ -57,7 +58,19 @@
 - ✅ **localStorage 持久化**：刷新不丢，重置进度不丢收藏与错题
 - ✅ **暗色模式**完整适配
 
-题库数据文件：`src/data/pl300-questions.json`（约 162 KB）。
+**模块分布（180 道）**
+
+| 模块 | 题数 |
+|---|---|
+| 数据准备 | 40 |
+| 数据建模与 DAX | 45 |
+| 可视化与分析 | 40 |
+| 管理与安全 | 35 |
+| 综合场景模拟 | 20 |
+
+**难度分布（180 道）**：初级 24 / 中级 128 / 高级 28
+
+题库数据文件：`src/data/pl300-questions.json`（约 106 KB）。
 
 复现方式：
 
@@ -75,7 +88,7 @@ python scripts/parse-pl300-html.py "C:/Users/Administrator/Downloads/PowerBI_PL3
 - **数据层**：
   - Markdown 文章：`gray-matter` + `content/blog/*.md`（24 篇）
   - 业财融合：`src/data/yecai/*.ts`（19 个数据文件，由 `scripts/parse-yecai-html.py` 从培训材料抽取）
-  - PL-300 题库：`src/data/pl300-questions.json`（270 道，由 `scripts/parse-pl300-html.py` 抽取）
+  - PL-300 题库：`src/data/pl300-questions.json`（180 道，由 `scripts/parse-pl300-html.py` 抽取后去重）
 - **持久化**：localStorage（仅 PL-300 互动题库使用）
 - **部署**：Vercel（`vercel.json`）
 
@@ -131,25 +144,44 @@ my-portfolio/
 │   │   │   └── pl300-quiz/        # Power BI PL-300 互动题库
 │   │   │       ├── page.tsx
 │   │   │       └── quiz.tsx
+│   │   ├── admin/                 # 后台（GitHub OAuth 单人登录保护）
+│   │   │   ├── layout.tsx         # 后台外壳（不做 auth check，避免登录页死循环）
+│   │   │   ├── login/             # 后台登录页
+│   │   │   └── page.tsx           # 仪表盘（StatCard + RecentPostsTable）
+│   │   ├── api/
+│   │   │   └── auth/[...nextauth]/route.ts  # NextAuth：GitHub Provider + 单账号白名单
 │   │   ├── contact/               # 联系我
 │   │   ├── courses/               # 课程推荐
+│   │   ├── erp/                   # ERP 学习站
 │   │   └── tools/                 # 工具箱
 │   ├── components/
-│   │   └── Navbar.tsx             # 顶部导航
+│   │   ├── Navbar.tsx             # 顶部导航
+│   │   ├── NavDropdown.tsx        # 导航下拉菜单（点击外部关闭）
+│   │   ├── ReadingToolbar.tsx     # 阅读工具条（回到顶部 / 复制 / 主题）
+│   │   ├── AdminNav.tsx           # 后台顶部导航（含退出登录）
+│   │   └── admin/
+│   │       ├── StatCard.tsx           # 后台统计卡片
+│   │       └── RecentPostsTable.tsx   # 后台最近文章表格
 │   ├── data/
-│   │   ├── pl300/                 # PL-300 类型 + 聚合
-│   │   ├── pl300-questions.json   # 270 道题库
+│   │   ├── pl300/
+│   │   │   ├── types.ts           # PL-300 类型定义（Question / Difficulty）
+│   │   │   └── questions.ts       # PL-300 模块 / 难度聚合
+│   │   ├── pl300-questions.json   # 180 道题库
 │   │   └── yecai/                 # 业财融合 19 专题数据
-│   └── lib/
-│       ├── blog.ts                # Markdown 读取
-│       ├── courses.ts             # 课程数据
-│       ├── finance-biz.ts         # 业财融合主题元数据
-│       └── tools.ts               # 工具数据
+│   ├── lib/
+│   │   ├── blog.ts                # Markdown 读取
+│   │   ├── courses.ts             # 课程数据
+│   │   ├── finance-biz.ts         # 业财融合主题元数据
+│   │   └── tools.ts               # 工具数据
+│   ├── types/
+│   │   └── next-auth.d.ts         # NextAuth session 类型扩展
+│   └── middleware.ts              # 保护 /admin/*（未登录跳登录页）
 ├── package.json
 ├── tsconfig.json
 ├── next.config.ts
 ├── vercel.json
-└── README.md
+├── README.md
+└── PROJECT_SUMMARY.md
 ```
 
 ---
