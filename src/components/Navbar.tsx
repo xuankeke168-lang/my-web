@@ -54,6 +54,14 @@ export default function Navbar() {
               资源
             </Link>
 
+            {/* ERP · 油田 ERP 学习站（10 大 SAP 模块） */}
+            <Link
+              href="/erp"
+              className="link-underline text-[var(--ink-soft)] hover:text-[var(--ink)] transition-colors hidden md:inline"
+            >
+              ERP
+            </Link>
+
             {/* 关于 */}
             <Link
               href="/about"

@@ -4,7 +4,7 @@ import Link from "next/link";
  * 油田 ERP 学习站首页
  *
  * 路由：/erp
- * 入口：src/app/academy/page.tsx 第 28 行（href="/erp"）
+ * 入口：src/components/Navbar.tsx 主导航「ERP」；src/app/academy/page.tsx 顶部「🏭 油田 ERP 学习站 →」
  *
  * 展示 10 大 SAP ERP 模块（FI/CO/SD/PP/PM/MM/PS/QM/HR/EHS）核心学习入口，
  * 每个模块链接到 content/blog/ 下对应的 erp-*-overview.md 文章。

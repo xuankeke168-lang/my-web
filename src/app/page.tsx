@@ -2,53 +2,86 @@ import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
 import { getTools } from "@/lib/tools";
 
+/** 首页 4 主线卡片（渲染层形状） */
 interface PillarCard {
   num: string;
   title: string;
   subtitle: string;
   desc: string;
+  /** 形如 "12 篇 · 持续更新"，篇数由运行时统计得出 */
   meta: string;
   href: string;
 }
 
-const PILLARS: PillarCard[] = [
+/** 4 主线的静态配置（篇数不入库，运行时按 post.category 现算） */
+interface PillarDefinition {
+  num: string;
+  title: string;
+  subtitle: string;
+  desc: string;
+  /** 对应 post.category，也是 /academy 的筛选值 */
+  category: string;
+  /** meta 后缀文案 */
+  metaSuffix: string;
+}
+
+const PILLAR_DEFINITIONS: PillarDefinition[] = [
   {
     num: "01",
     title: "AI 工具",
     subtitle: "我用什么",
     desc: "发现 → 试用 → 留下证据",
-    meta: "32 篇 · 持续更新",
-    href: "/academy?tag=工具",
+    category: "工具",
+    metaSuffix: "持续更新",
   },
   {
     num: "02",
     title: "AI 学习",
     subtitle: "我怎么学",
     desc: "资源 → 方法 → 用得上",
-    meta: "18 篇 · 含书单课程",
-    href: "/academy?tag=学习",
+    category: "学习",
+    metaSuffix: "含书单课程",
   },
   {
     num: "03",
     title: "AI 案例",
     subtitle: "解决什么",
     desc: "问题 → 解法 → AI 出招",
-    meta: "24 篇 · 真实场景",
-    href: "/academy?tag=案例",
+    category: "案例",
+    metaSuffix: "真实场景",
   },
   {
     num: "04",
     title: "AI 感悟",
     subtitle: "想到什么",
     desc: "思考 → 记录 → 真实成长",
-    meta: "46 篇 · 过程可见",
-    href: "/academy?tag=感悟",
+    category: "感悟",
+    metaSuffix: "过程可见",
   },
 ];
 
 export default async function Home() {
-  const posts = getAllPosts().slice(0, 3);
+  const allPosts = getAllPosts();
+  const posts = allPosts.slice(0, 3);
   const tools = getTools().filter((t) => t.featured).slice(0, 3);
+
+  // 按 category 现算各主线篇数，避免首页对访客承诺虚假数量
+  const categoryCounts = allPosts.reduce<Record<string, number>>(
+    (acc, post) => {
+      acc[post.category] = (acc[post.category] ?? 0) + 1;
+      return acc;
+    },
+    {}
+  );
+
+  const PILLARS: PillarCard[] = PILLAR_DEFINITIONS.map((def) => ({
+    num: def.num,
+    title: def.title,
+    subtitle: def.subtitle,
+    desc: def.desc,
+    meta: `${categoryCounts[def.category] ?? 0} 篇 · ${def.metaSuffix}`,
+    href: `/academy?category=${def.category}`,
+  }));
 
   return (
     <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">

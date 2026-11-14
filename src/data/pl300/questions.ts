@@ -1,8 +1,8 @@
 /**
- * 全部 270 道 PL-300 题库数据（来自 pl300-questions.json）
+ * 去重后的 180 道 PL-300 题库数据（来自 pl300-questions.json）
  *
- * 注意：JSON 本身在仓库内（约 165KB），由 scripts/parse-pl300-html.py 从
- * 「PowerBI_PL300_认证学习系统_互动题库.html」抽取生成。题目原文未做精简。
+ * 注意：JSON 本身在仓库内（约 106KB），由 scripts/parse-pl300-html.py 从
+ * 「PowerBI_PL300_认证学习系统_互动题库.html」抽取生成（原始 270 道，含 90 道重复题，已去重）。
  */
 import type { Difficulty, Question } from "./types";
 import rawQuestions from "@/data/pl300-questions.json";
