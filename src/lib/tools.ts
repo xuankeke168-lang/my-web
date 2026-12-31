@@ -9,9 +9,28 @@ export interface Tool {
   fileSize: string;
   tags: string[];
   featured: boolean;
+  /** download = 需下载安装的桌面工具；web = 打开即用的网页工具 */
+  kind?: "download" | "web";
+  /** 自定义行动按钮文案 */
+  ctaLabel?: string;
 }
 
 const tools: Tool[] = [
+  {
+    id: "md-reader",
+    name: "墨阅 · Markdown 阅读器",
+    description:
+      "站内实战笔记的阅读模式：KaTeX 公式、Mermaid 流程图、告警块、双向链接全渲染；也能把本地 .md 文件夹拖进来直接读",
+    coverGradient: "from-amber-500 to-orange-500",
+    platform: "cross-platform",
+    downloadUrl: "/md-reader",
+    version: "1.0.0",
+    fileSize: "网页工具 · 打开即用",
+    tags: ["Markdown", "阅读器", "公式", "流程图"],
+    featured: true,
+    kind: "web",
+    ctaLabel: "打开阅读器",
+  },
   {
     id: "doc-extractor",
     name: "文档智能抽取系统",

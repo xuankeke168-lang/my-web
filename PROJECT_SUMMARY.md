@@ -1,8 +1,8 @@
 # 个人网站项目摘要
 
-**项目位置**: `E:\work\my-portfolio`
+**项目位置**: 仓库根目录（本地克隆位置，不随机器变化）
 **创建日期**: 2024-01-16
-**最近更新**: 2026-11-14（恢复 10 篇 ERP 学习文章 + README / PROJECT_SUMMARY 对齐）
+**最近更新**: 2026-12-31（站内新增「墨阅 · Markdown 阅读器」：只读内容接口 + 落地页 + 工具箱入口）
 **技术栈**: Next.js 16（App Router / Turbopack）+ React 19 + TypeScript 5 + Tailwind CSS 4
 
 ---
@@ -25,12 +25,14 @@
 | `/academy/yecai/[slug]` | `src/app/academy/yecai/[slug]/page.tsx` | 19 个业财融合专题详情 |
 | **`/academy/pl300-quiz`** | `src/app/academy/pl300-quiz/page.tsx` | **Power BI PL-300 互动题库（最新）** |
 | `/tools` | `src/app/tools/page.tsx` | 工具箱：自研 AI 工具下载 |
+| `/md-reader` | `src/app/md-reader/page.tsx` | 墨阅 · Markdown 阅读器落地页（站内笔记阅读模式 + 本地文件拖入） |
 | `/courses` | `src/app/courses/page.tsx` | 课程推荐 |
 | `/about` | `src/app/about/page.tsx` | 关于页（含微信二维码） |
 | `/contact` | `src/app/contact/page.tsx` | 联系我 |
 | `/admin` | `src/app/admin/page.tsx` | 后台仪表盘（StatCard + RecentPostsTable） |
 | `/admin/login` | `src/app/admin/login/page.tsx` | 后台登录页（GitHub OAuth） |
 | `/api/auth/[...nextauth]` | `src/app/api/auth/[...nextauth]/route.ts` | NextAuth 鉴权路由（GitHub Provider + 单账号白名单） |
+| `/api/md-reader/*` | `src/app/api/md-reader/**/route.ts` | 墨阅只读内容接口：info / tree / file / search / asset / rename / watch |
 
 ### 3. 核心组件
 - **Navbar**（`src/components/Navbar.tsx`）：顶部固定导航（毛玻璃 + 暗色模式）
@@ -54,6 +56,7 @@
 | 工具数据 | `src/lib/tools.ts` | 自研工具下载信息 |
 | **PL-300 题库** | **`src/data/pl300-questions.json`（180 道）** | **由 `scripts/parse-pl300-html.py` 抽取后去重** |
 | **PL-300 类型 + 聚合** | **`src/data/pl300/{types,questions}.ts`** | **强类型 + 模块/难度统计** |
+| 墨阅阅读器源码 | `tools/md-reader/`（Vite 子工程） | 构建产物进 `public/md-reader/index.html`，由 `scripts/build-md-reader.mjs` 生成 |
 
 ### 5. 部署
 - `vercel.json`：Vercel 平台配置
@@ -169,7 +172,7 @@ my-portfolio/
 
 ```bash
 # 开发
-cd e:/work/my-portfolio
+cd <项目根目录>
 npm run dev          # → http://localhost:3000
 
 # 构建 + 启动
@@ -273,7 +276,7 @@ PL-300 题库是站点唯一使用 `localStorage` 的功能，组件首次挂载
 
 **下次继续工作时**：
 ```bash
-cd e:/work/my-portfolio
+cd <项目根目录>
 npm run dev
 # 访问 http://localhost:3000
 ```

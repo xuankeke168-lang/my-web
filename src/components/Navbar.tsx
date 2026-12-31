@@ -46,6 +46,14 @@ export default function Navbar() {
               工具库
             </Link>
 
+            {/* 墨阅 · 站内 Markdown 阅读器 */}
+            <Link
+              href="/md-reader"
+              className="link-underline text-[var(--ink-soft)] hover:text-[var(--ink)] transition-colors hidden lg:inline"
+            >
+              墨阅
+            </Link>
+
             {/* 资源 · 课程 / 资料 */}
             <Link
               href="/courses"

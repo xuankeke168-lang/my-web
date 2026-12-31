@@ -57,6 +57,11 @@ export default function Tools() {
                             macOS
                           </span>
                         )}
+                        {tool.platform === "cross-platform" && (
+                          <span className="px-3 py-1 bg-zinc-100 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300 text-sm rounded">
+                            全平台
+                          </span>
+                        )}
                       </div>
                       <span className="text-sm text-zinc-500">
                         {tool.fileSize}
@@ -64,9 +69,11 @@ export default function Tools() {
                     </div>
                     <a
                       href={tool.downloadUrl}
+                      target={tool.kind === "web" ? "_blank" : undefined}
+                      rel={tool.kind === "web" ? "noopener noreferrer" : undefined}
                       className="mt-4 block w-full text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
                     >
-                      下载安装
+                      {tool.ctaLabel ?? "下载安装"}
                     </a>
                   </div>
                 </div>
@@ -108,9 +115,11 @@ export default function Tools() {
                       </span>
                       <a
                         href={tool.downloadUrl}
+                        target={tool.kind === "web" ? "_blank" : undefined}
+                        rel={tool.kind === "web" ? "noopener noreferrer" : undefined}
                         className="text-blue-600 hover:text-blue-700 text-sm font-medium"
                       >
-                        下载 →
+                        {tool.kind === "web" ? "打开 →" : "下载 →"}
                       </a>
                     </div>
                   </div>

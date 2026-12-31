@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -54,3 +55,8 @@ CLAUDE.md
 graphify-out/
 .codex/
 .claude/settings.json
+
+# 阅读器子工程的中间产物（源码入库，node_modules 与本地 dist 不入库；
+# 站内部署用的单文件产物在 public/md-reader/index.html，入库）
+tools/md-reader/node_modules/
+tools/md-reader/dist/

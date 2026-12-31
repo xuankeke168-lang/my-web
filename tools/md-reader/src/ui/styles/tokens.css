@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Design Tokens & Curated Themes
+   Themes: light (Editorial Paper), dark (Obsidian Slate),
+           sepia (Warm Eye-Care Paper), github (Classic GitHub)
+   ========================================================================== */
+
+:root {
+  /* Typography Stacks */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", -apple-system, BlinkMacSystemFont, "Noto Sans SC", sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "Georgia", "Cambria", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "SF Mono", "Consolas", "PingFang SC", monospace;
+  --font-ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", -apple-system, sans-serif;
+
+  /* Customizable Reading Variables (updated by Settings Popover) */
+  --md-font-family: var(--font-sans);
+  --md-font-size: 16px;
+  --md-line-height: 1.78;
+  --md-max-width: 820px;
+
+  /* Layout Metrics */
+  --topbar-height: 44px;
+  --statusbar-height: 28px;
+  --sidebar-width: 268px;
+  --outline-width: 236px;
+
+  /* Spacing & Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-normal: 200ms;
+  --dur-slow: 300ms;
+
+  /* Z-Index Layers */
+  --z-resizer: 15;
+  --z-topbar: 25;
+  --z-findbar: 35;
+  --z-zen-pill: 45;
+  --z-popover: 60;
+  --z-modal: 80;
+  --z-lightbox: 90;
+  --z-drag: 95;
+  --z-toast: 100;
+}
+
+/* --------------------------------------------------------------------------
+   1. LIGHT THEME — Crisp Editorial Paper (素雅纸白)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #FAF9F7;
+  --bg-surface: #FFFFFF;
+  --bg-sidebar: #F3F2EE;
+  --bg-topbar: #F6F5F2;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: rgba(29, 28, 26, 0.055);
+  --bg-active: rgba(29, 91, 155, 0.10);
+  --bg-subtle: #F2F0EB;
+  --bg-code: #F4F2ED;
+  --bg-code-header: #ECE9E2;
+  --bg-inline-code: rgba(135, 131, 120, 0.14);
+  --bg-blockquote: #F5F3EE;
+  --bg-table-head: #F3F1EC;
+  --bg-table-stripe: rgba(29, 28, 26, 0.02);
+  --bg-selection: rgba(29, 91, 155, 0.18);
+  --bg-backdrop: rgba(20, 19, 17, 0.45);
+
+  --text-primary: #1D1C1A;
+  --text-secondary: #5A5751;
+  --text-muted: #8C8880;
+  --text-heading: #141311;
+  --text-inline-code: #A63A2B;
+  --text-link: #1D5B9B;
+  --text-link-hover: #144375;
+
+  --border-hairline: #E6E3DC;
+  --border-subtle: #DDD9D0;
+  --border-strong: #C9C4B8;
+
+  --accent: #1D5B9B;
+  --accent-hover: #15467A;
+  --accent-soft: rgba(29, 91, 155, 0.11);
+  --accent-text: #FFFFFF;
+
+  --status-success: #22784B;
+  --status-warning: #B5690F;
+  --status-danger: #C2352B;
+  --status-info: #1D5B9B;
+
+  /* Alerts */
+  --alert-note-border: #2563EB;
+  --alert-note-bg: rgba(37, 99, 235, 0.06);
+  --alert-note-title: #1D4ED8;
+  --alert-tip-border: #1E7E4C;
+  --alert-tip-bg: rgba(30, 126, 76, 0.06);
+  --alert-tip-title: #166534;
+  --alert-important-border: #7C3AED;
+  --alert-important-bg: rgba(124, 58, 237, 0.06);
+  --alert-important-title: #6D28D9;
+  --alert-warning-border: #C27803;
+  --alert-warning-bg: rgba(194, 120, 3, 0.07);
+  --alert-warning-title: #9A5B06;
+  --alert-caution-border: #C82D26;
+  --alert-caution-bg: rgba(200, 45, 38, 0.06);
+  --alert-caution-title: #B91C1C;
+
+  /* Search Highlight */
+  --find-bg: #FDE68A;
+  --find-text: #1D1C1A;
+  --find-current-bg: #F59E0B;
+  --find-current-text: #FFFFFF;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(20, 19, 17, 0.05), 0 1px 1px rgba(20, 19, 17, 0.03);
+  --shadow-md: 0 6px 20px rgba(20, 19, 17, 0.09), 0 2px 6px rgba(20, 19, 17, 0.05);
+  --shadow-lg: 0 18px 48px rgba(20, 19, 17, 0.16), 0 4px 12px rgba(20, 19, 17, 0.08);
+
+  /* Syntax Highlighting (Editorial Light) */
+  --hl-text: #242320;
+  --hl-comment: #858077;
+  --hl-keyword: #AF2E3E;
+  --hl-string: #1D6E48;
+  --hl-number: #0E5FA3;
+  --hl-title: #6938A8;
+  --hl-attr: #9B5416;
+  --hl-variable: #B0471B;
+  --hl-built-in: #1B6478;
+  --hl-meta: #5A5751;
+  --hl-addition-bg: rgba(34, 120, 75, 0.13);
+  --hl-addition-text: #165E39;
+  --hl-deletion-bg: rgba(194, 53, 43, 0.13);
+  --hl-deletion-text: #9E241C;
+}
+
+/* --------------------------------------------------------------------------
+   2. DARK THEME — Deep Obsidian Slate (深邃暗夜)
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #14161A;
+  --bg-surface: #191C22;
+  --bg-sidebar: #181A20;
+  --bg-topbar: #16181D;
+  --bg-elevated: #20242C;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(99, 164, 255, 0.14);
+  --bg-subtle: #1D2027;
+  --bg-code: #1B1E25;
+  --bg-code-header: #22262F;
+  --bg-inline-code: rgba(148, 163, 184, 0.16);
+  --bg-blockquote: #1B1E26;
+  --bg-table-head: #1D2129;
+  --bg-table-stripe: rgba(255, 255, 255, 0.02);
+  --bg-selection: rgba(99, 164, 255, 0.25);
+  --bg-backdrop: rgba(4, 6, 10, 0.68);
+
+  --text-primary: #DFE3EA;
+  --text-secondary: #98A0AE;
+  --text-muted: #68707E;
+  --text-heading: #F3F5F8;
+  --text-inline-code: #F29C89;
+  --text-link: #6CAEFF;
+  --text-link-hover: #96C5FF;
+
+  --border-hairline: #252932;
+  --border-subtle: #2D323E;
+  --border-strong: #3E4554;
+
+  --accent: #63A4FF;
+  --accent-hover: #82B7FF;
+  --accent-soft: rgba(99, 164, 255, 0.14);
+  --accent-text: #0D1520;
+
+  --status-success: #4CC38A;
+  --status-warning: #E5A93C;
+  --status-danger: #F06D67;
+  --status-info: #63A4FF;
+
+  /* Alerts */
+  --alert-note-border: #58A6FF;
+  --alert-note-bg: rgba(88, 166, 255, 0.09);
+  --alert-note-title: #79BAFF;
+  --alert-tip-border: #3FB950;
+  --alert-tip-bg: rgba(63, 185, 80, 0.09);
+  --alert-tip-title: #56D364;
+  --alert-important-border: #A371F7;
+  --alert-important-bg: rgba(163, 113, 247, 0.10);
+  --alert-important-title: #BC8CFF;
+  --alert-warning-border: #D29922;
+  --alert-warning-bg: rgba(210, 153, 34, 0.10);
+  --alert-warning-title: #E3B341;
+  --alert-caution-border: #F85149;
+  --alert-caution-bg: rgba(248, 81, 73, 0.10);
+  --alert-caution-title: #FF7B72;
+
+  /* Search Highlight */
+  --find-bg: rgba(245, 189, 65, 0.32);
+  --find-text: #FFF8E1;
+  --find-current-bg: #E5A93C;
+  --find-current-text: #14161A;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.44), 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.62), 0 4px 16px rgba(0, 0, 0, 0.4);
+
+  /* Syntax Highlighting (Obsidian Dark) */
+  --hl-text: #DCE1EB;
+  --hl-comment: #6D7789;
+  --hl-keyword: #FF7B89;
+  --hl-string: #8BD5A2;
+  --hl-number: #79C0FF;
+  --hl-title: #C9A0FF;
+  --hl-attr: #F0B86E;
+  --hl-variable: #FFA670;
+  --hl-built-in: #6AD1E3;
+  --hl-meta: #9BA4B5;
+  --hl-addition-bg: rgba(63, 185, 80, 0.18);
+  --hl-addition-text: #7EE787;
+  --hl-deletion-bg: rgba(248, 81, 73, 0.18);
+  --hl-deletion-text: #FFA198;
+}
+
+/* --------------------------------------------------------------------------
+   3. SEPIA THEME — Warm Eye-Care Paper (护眼暖纸)
+   -------------------------------------------------------------------------- */
+[data-theme="sepia"] {
+  color-scheme: light;
+
+  --bg-canvas: #F5EFE2;
+  --bg-surface: #FAF6EC;
+  --bg-sidebar: #EDE5D4;
+  --bg-topbar: #EFE8D9;
+  --bg-elevated: #FAF6EC;
+  --bg-hover: rgba(58, 47, 36, 0.06);
+  --bg-active: rgba(155, 77, 36, 0.11);
+  --bg-subtle: #EAE1CE;
+  --bg-code: #ECE4D2;
+  --bg-code-header: #E3D9C4;
+  --bg-inline-code: rgba(112, 86, 56, 0.13);
+  --bg-blockquote: #EEE7D7;
+  --bg-table-head: #EAE1CE;
+  --bg-table-stripe: rgba(58, 47, 36, 0.025);
+  --bg-selection: rgba(155, 77, 36, 0.20);
+  --bg-backdrop: rgba(42, 32, 22, 0.48);
+
+  --text-primary: #3A2F24;
+  --text-secondary: #6B5B4A;
+  --text-muted: #938270;
+  --text-heading: #2A2017;
+  --text-inline-code: #973B20;
+  --text-link: #9B4D24;
+  --text-link-hover: #7A3A18;
+
+  --border-hairline: #DFD5C1;
+  --border-subtle: #D4C8B1;
+  --border-strong: #BEAF94;
+
+  --accent: #9B4D24;
+  --accent-hover: #7E3C1A;
+  --accent-soft: rgba(155, 77, 36, 0.12);
+  --accent-text: #FFFBF4;
+
+  --status-success: #2F7546;
+  --status-warning: #A66510;
+  --status-danger: #B3382C;
+  --status-info: #2C6791;
+
+  /* Alerts */
+  --alert-note-border: #2E6A96;
+  --alert-note-bg: rgba(46, 106, 150, 0.07);
+  --alert-note-title: #235378;
+  --alert-tip-border: #327A48;
+  --alert-tip-bg: rgba(50, 122, 72, 0.07);
+  --alert-tip-title: #256138;
+  --alert-important-border: #764A9E;
+  --alert-important-bg: rgba(118, 74, 158, 0.07);
+  --alert-important-title: #5E3782;
+  --alert-warning-border: #B06C10;
+  --alert-warning-bg: rgba(176, 108, 16, 0.09);
+  --alert-warning-title: #8D5308;
+  --alert-caution-border: #B6372C;
+  --alert-caution-bg: rgba(182, 55, 44, 0.08);
+  --alert-caution-title: #942920;
+
+  /* Search Highlight */
+  --find-bg: #F3D478;
+  --find-text: #2A2017;
+  --find-current-bg: #C46B1E;
+  --find-current-text: #FFFBF4;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(48, 36, 22, 0.06);
+  --shadow-md: 0 6px 20px rgba(48, 36, 22, 0.11), 0 2px 6px rgba(48, 36, 22, 0.06);
+  --shadow-lg: 0 18px 48px rgba(48, 36, 22, 0.18), 0 4px 12px rgba(48, 36, 22, 0.09);
+
+  /* Syntax Highlighting (Warm Editorial Sepia) */
+  --hl-text: #3A2F24;
+  --hl-comment: #8D7D6A;
+  --hl-keyword: #9F2F34;
+  --hl-string: #306B3E;
+  --hl-number: #235C87;
+  --hl-title: #6F3E8E;
+  --hl-attr: #945218;
+  --hl-variable: #A6471E;
+  --hl-built-in: #216670;
+  --hl-meta: #6B5B4A;
+  --hl-addition-bg: rgba(48, 107, 62, 0.14);
+  --hl-addition-text: #235730;
+  --hl-deletion-bg: rgba(179, 56, 44, 0.14);
+  --hl-deletion-text: #91271E;
+}
+
+/* --------------------------------------------------------------------------
+   4. GITHUB THEME — Classic GitHub Markdown (经典 GitHub)
+   -------------------------------------------------------------------------- */
+[data-theme="github"] {
+  color-scheme: light;
+
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-sidebar: #F6F8FA;
+  --bg-topbar: #F6F8FA;
+  --bg-elevated: #FFFFFF;
+  --bg-hover: rgba(31, 35, 40, 0.055);
+  --bg-active: rgba(9, 105, 218, 0.09);
+  --bg-subtle: #F6F8FA;
+  --bg-code: #F6F8FA;
+  --bg-code-header: #EFF2F5;
+  --bg-inline-code: rgba(175, 184, 193, 0.24);
+  --bg-blockquote: transparent;
+  --bg-table-head: #F6F8FA;
+  --bg-table-stripe: #F6F8FA;
+  --bg-selection: rgba(9, 105, 218, 0.18);
+  --bg-backdrop: rgba(31, 35, 40, 0.45);
+
+  --text-primary: #1F2328;
+  --text-secondary: #59636E;
+  --text-muted: #818B98;
+  --text-heading: #1F2328;
+  --text-inline-code: #1F2328;
+  --text-link: #0969DA;
+  --text-link-hover: #0550AE;
+
+  --border-hairline: #D8DEE4;
+  --border-subtle: #D0D7DE;
+  --border-strong: #AFB8C1;
+
+  --accent: #0969DA;
+  --accent-hover: #0550AE;
+  --accent-soft: rgba(9, 105, 218, 0.10);
+  --accent-text: #FFFFFF;
+
+  --status-success: #1A7F37;
+  --status-warning: #9A6700;
+  --status-danger: #CF222E;
+  --status-info: #0969DA;
+
+  /* Alerts */
+  --alert-note-border: #0969DA;
+  --alert-note-bg: rgba(9, 105, 218, 0.05);
+  --alert-note-title: #0969DA;
+  --alert-tip-border: #1A7F37;
+  --alert-tip-bg: rgba(26, 127, 55, 0.05);
+  --alert-tip-title: #1A7F37;
+  --alert-important-border: #8250DF;
+  --alert-important-bg: rgba(130, 80, 223, 0.05);
+  --alert-important-title: #8250DF;
+  --alert-warning-border: #9A6700;
+  --alert-warning-bg: rgba(154, 103, 0, 0.06);
+  --alert-warning-title: #9A6700;
+  --alert-caution-border: #CF222E;
+  --alert-caution-bg: rgba(207, 34, 46, 0.05);
+  --alert-caution-title: #CF222E;
+
+  /* Search Highlight */
+  --find-bg: #FFF8C5;
+  --find-text: #1F2328;
+  --find-current-bg: #D4A72C;
+  --find-current-text: #FFFFFF;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 0 rgba(31, 35, 40, 0.04);
+  --shadow-md: 0 8px 24px rgba(140, 149, 159, 0.22);
+  --shadow-lg: 0 16px 40px rgba(31, 35, 40, 0.18);
+
+  /* Syntax Highlighting (GitHub Classic) */
+  --hl-text: #24292F;
+  --hl-comment: #6E7781;
+  --hl-keyword: #CF222E;
+  --hl-string: #0A3069;
+  --hl-number: #0550AE;
+  --hl-title: #8250DF;
+  --hl-attr: #0550AE;
+  --hl-variable: #953800;
+  --hl-built-in: #953800;
+  --hl-meta: #6E7781;
+  --hl-addition-bg: #DAFBE1;
+  --hl-addition-text: #116329;
+  --hl-deletion-bg: #FFEBE9;
+  --hl-deletion-text: #82071E;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-normal: 0ms;
+    --dur-slow: 0ms;
+  }
+}
