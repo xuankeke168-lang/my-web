@@ -20,7 +20,7 @@ const tools: Tool[] = [
     id: "md-reader",
     name: "墨阅 · Markdown 阅读器",
     description:
-      "站内实战笔记的阅读模式：KaTeX 公式、Mermaid 流程图、告警块、双向链接全渲染；也能把本地 .md 文件夹拖进来直接读",
+      "开箱即用的本地 Markdown 阅读器：内置示例文档库，拖本地 .md 文件夹进来直接读，KaTeX 公式、Mermaid 流程图、告警块全渲染",
     coverGradient: "from-amber-500 to-orange-500",
     platform: "cross-platform",
     downloadUrl: "/md-reader",

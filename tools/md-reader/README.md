@@ -114,20 +114,16 @@ md-reader/
 
 ---
 
-## 站内部署（本仓库定制）
+## 站内部署（本仓库内）
 
-本目录是站内的子工程，源码已按站点部署拓扑做过以下改动：
+本目录是站内的子工程，源码保持与上游一致，未做站点定制改动。
 
-| 改动 | 文件 | 原因 |
-|---|---|---|
-| 接口基址可配置 | `src/fs/apiBase.js`（新增）、`src/fs/workspaceAdapter.js` | 站内走 `/api/md-reader/*`，独立本地运行仍走根路径 `/api/*`。构建期由 `vite.config.js` 的 `define` 注入 `MD_READER_API_BASE` |
-| 不支持监听时不订阅 SSE | `src/fs/workspaceAdapter.js` | 无状态运行时没有常驻进程，`/api/md-reader/info` 返回 `watchSupported:false`，前端据此跳过 EventSource，避免浏览器无限重连 |
-| 只读标识如实展示 | `src/ui/components/Sidebar.js`、`src/app.js` | 服务端只读且无监听时，侧栏显示「内容库 · 只读」、状态栏显示「只读模式」 |
-| 只读时保存给出明确指引 | `src/app.js` | 站内内容库只读，`Ctrl+S` 不再发无意义的写入请求，改为提示「改内容请到仓库提交」 |
+**站内运行形态**：纯离线模式——打开即是内置示例文档库，可拖本地 `.md` 或文件夹进来看。
+站内不提供 `/api/*` 服务端接口，因此阅读器探测不到服务端后会自然回落到示例库。
 
 **构建产物**：仓库根目录执行 `node scripts/build-md-reader.mjs`，
 产物写入 `public/md-reader/index.html`（自包含单文件），由 Next.js 原样托管。
 
-**内容来源**：站内只读接口读取仓库根的 `content/` 目录（当前 24 篇实战笔记），
-实现见 `src/lib/md-reader-server.ts` 与 `src/app/api/md-reader/**/route.ts`。
+**如需接回本地服务模式**：`npm start` 起 `server/server.mjs`（默认 3456 端口），
+或在 `vite.config.js` 里给 `server.proxy` 配好 `/api` 转发即可，源码本身无需改动。
 

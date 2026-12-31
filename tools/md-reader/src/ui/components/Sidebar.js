@@ -17,7 +17,6 @@ export class Sidebar {
       rootName: 'Demo Vault',
       mode: 'demo',
       canWrite: false,
-      watchSupported: true,
       tree: [],
       activePath: null,
       recentFiles: [],
@@ -60,9 +59,9 @@ export class Sidebar {
   }
 
   render() {
-    const { rootName, mode, canWrite, watchSupported, activePath, lang, tr } = this.state;
+    const { rootName, mode, canWrite, activePath, lang, tr } = this.state;
 
-    const modeMeta = this._getModeBadge(mode, tr, { canWrite, watchSupported });
+    const modeMeta = this._getModeBadge(mode, tr);
 
     this.container.innerHTML = `
       <div class="sidebar-brand">
@@ -121,20 +120,9 @@ export class Sidebar {
     this._bindEvents();
   }
 
-  _getModeBadge(mode, tr, opts = {}) {
+  _getModeBadge(mode, tr) {
     const en = this.state.lang === 'en';
-    const { canWrite = true, watchSupported = true } = opts;
     if (mode === 'server') {
-      // 只读服务端（如站点部署的无状态运行时）：标签必须如实反映
-      if (!canWrite) {
-        return {
-          dotClass: watchSupported ? 'live' : 'demo',
-          label: tr('modeServerReadOnly', en ? 'Content Library · Read-only' : '内容库 · 只读'),
-          tip: en
-            ? 'Content library is mounted read-only; edit it in the repository'
-            : '内容库以只读方式挂载，改内容请在仓库提交'
-        };
-      }
       return {
         dotClass: 'live',
         label: tr('modeServer', en ? 'Local Server · Live' : '本地服务 · 实时监听'),

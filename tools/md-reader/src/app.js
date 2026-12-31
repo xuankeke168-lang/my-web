@@ -510,14 +510,6 @@ class MarkdownReaderApp {
     const en = this.settings.lang === 'en';
 
     if (!this.adapter.canWrite()) {
-      // 站点部署：内容库只读，保存请求没有意义，直接给出明确指引
-      if (this.adapter.getMode() === 'server') {
-        this.modals.showToast(
-          en ? 'Content library is read-only — edit it in the repository' : '内容库只读：改内容请到仓库提交',
-          'warning'
-        );
-        return;
-      }
       // Save in memory session for demo/memory modes
       try {
         await this.adapter.saveFile(tab.path, tab.content);
@@ -569,15 +561,12 @@ class MarkdownReaderApp {
         this.modals.showToast(en ? 'Task updated (unsaved)' : '待办状态已更新（未保存）', 'warning', 1800);
       }
     } else {
-      // 站点部署的内容库只读，跳过无意义的写入请求
-      if (this.adapter.getMode() !== 'server') {
-        try {
-          await this.adapter.saveFile(tab.path, tab.content);
-          tab.savedContent = tab.content;
-          tab.dirty = false;
-        } catch {
-          // leave dirty
-        }
+      try {
+        await this.adapter.saveFile(tab.path, tab.content);
+        tab.savedContent = tab.content;
+        tab.dirty = false;
+      } catch {
+        // leave dirty
       }
       this.modals.showToast(en ? 'Task status updated' : '已更新待办状态', 'info', 1400);
     }
@@ -941,7 +930,6 @@ class MarkdownReaderApp {
       rootName: this.adapter.getRootName(),
       mode: this.adapter.getMode(),
       canWrite: this.adapter.canWrite(),
-      watchSupported: this.adapter.getWatchSupported(),
       tree: this.tree,
       activePath: this.activePath,
       recentFiles: this.recentFiles,
@@ -982,11 +970,8 @@ class MarkdownReaderApp {
       `
       : '';
 
-    const watchSupported = this.adapter.getWatchSupported();
     const watchHtml = mode === 'server'
-      ? watchSupported
-        ? `<span class="status-chip"><span class="mode-dot live"></span>${en ? 'Live Watch' : '实时监听中'}</span>`
-        : `<span class="status-chip"><span class="mode-dot demo"></span>${en ? 'Read-only' : '只读模式'}</span>`
+      ? `<span class="status-chip"><span class="mode-dot live"></span>${en ? 'Live Watch' : '实时监听中'}</span>`
       : mode === 'fsa'
         ? `<span class="status-chip"><span class="mode-dot fsa"></span>${en ? 'Local Folder' : '本地直连'}</span>`
         : `<span class="status-chip"><span class="mode-dot demo"></span>${en ? 'Preview' : '预览模式'}</span>`;

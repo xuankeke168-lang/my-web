@@ -6,7 +6,7 @@
  *   2. 复制到 public/md-reader/index.html（Next.js 会原样托管 public/ 下的静态文件）
  *
  * 关键约定：
- *   - 接口基址通过 MD_READER_API_BASE 注入，站内部署读 /api/md-reader（只读内容接口）
+ *   - 站内以「离线模式」运行：内置示例文档库 + 拖本地 .md / 选文件夹
  *   - 所有路径都由脚本自身位置推导，不写死盘符 / 用户名
  *
  * 用法：
@@ -14,10 +14,10 @@
  *   node scripts/build-md-reader.mjs --install  # 缺依赖时先执行 npm install
  */
 
-import { spawnSync } from 'node:child_process';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(SCRIPT_DIR, '..');
@@ -26,9 +26,6 @@ const READER_DIR = path.join(PROJECT_ROOT, 'tools', 'md-reader');
 const DIST_FILE = path.join(READER_DIR, 'dist', 'index.html');
 const TARGET_FILE = path.join(PROJECT_ROOT, 'public', 'md-reader', 'index.html');
 const VITE_BIN = path.join(READER_DIR, 'node_modules', 'vite', 'bin', 'vite.js');
-
-/** 站内部署使用的只读内容接口基址 */
-const API_BASE = process.env.MD_READER_API_BASE || '/api/md-reader';
 
 const shouldInstall = process.argv.slice(2).includes('--install');
 
@@ -65,11 +62,7 @@ if (!fs.existsSync(VITE_BIN)) {
   fail(`找不到 vite 可执行文件：${VITE_BIN}`);
 }
 
-console.log(`[build-md-reader] 接口基址：${API_BASE}`);
-const buildStatus = run(process.execPath, [VITE_BIN, 'build'], {
-  cwd: READER_DIR,
-  env: { ...process.env, MD_READER_API_BASE: API_BASE },
-});
+const buildStatus = run(process.execPath, [VITE_BIN, 'build'], { cwd: READER_DIR });
 if (buildStatus !== 0) fail('vite build 失败');
 
 if (!fs.existsSync(DIST_FILE)) fail(`构建产物缺失：${DIST_FILE}`);

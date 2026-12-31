@@ -32,7 +32,7 @@
 | `/academy/yecai/[slug]` | 业财融合专题 | 钻井管理 / 采油 / 注水 / 稠油 / HSE / 储量 等 |
 | **`/academy/pl300-quiz`** | **Power BI PL-300 互动题库** | **180 道考点训练题（原始 270 道去重后保留），5 大模块** |
 | `/tools` | 工具箱 | 自研 AI 小工具下载（文档抽取 / 经营分析 / PBI 驾驶舱） |
-| `/md-reader` | 墨阅 · Markdown 阅读器 | 站内笔记阅读模式 + 拖本地 .md 进来看（源码在 `tools/md-reader/`） |
+| `/md-reader` | 墨阅 · Markdown 阅读器 | 纯离线阅读器：内置示例库 + 拖本地 .md 进来看（源码在 `tools/md-reader/`） |
 | `/erp` | ERP 学习站 | SAP FI/CO/PS/MM/PM 等模块与油田业务 |
 | `/courses` | 课程推荐 | 精选 AI 课程导流（**AI 共学副栏目**） |
 | `/about` | 关于我 | 个人履历 + 微信二维码 |
@@ -86,15 +86,15 @@ python scripts/parse-pl300-html.py "<你的下载目录>/PowerBI_PL300_认证学
 自研的本地 Markdown 阅读器已挂进站内，源码在 `tools/md-reader/`（Vite 子工程），
 构建产物为自包含单文件 `public/md-reader/index.html`（约 8 MB，含 KaTeX / Mermaid 内联资源）。
 
+站内以**纯离线模式**运行：打开即是内置示例文档库，需要读自己的东西时把 `.md` 或整个文件夹拖进来。
+
 | 能力 | 说明 |
 |---|---|
-| 站内笔记阅读模式 | `content/` 以**只读**方式挂进阅读器，24 篇实战笔记一棵目录树全展开 |
+| 内置示例文档库 | 打开即读中英文示例与架构图演示，不用准备任何文件 |
 | 本地文件拖入 | 把 `.md` 或整个文件夹拖进窗口即读（File System Access API 直读本地盘，不上传） |
 | 出版级排版 | KaTeX 公式、Mermaid 流程图、GitHub 告警块、脚注、任务清单、代码高亮与行号、4 套主题 |
 
-**接口约定**：阅读器前端通过 `/api/md-reader/*` 访问内容库（`info` / `tree` / `file` / `search` / `asset`），
-由 `src/app/api/md-reader/**/route.ts` 提供；写操作一律拒绝（无状态运行时文件系统只读，改内容回仓库提交），
-`watch` 返回 501 并在 `info` 里声明 `watchSupported: false`，前端因此不再建立 SSE 长连接。
+站内**不提供** `/api/*` 服务端接口，因此阅读器不会挂载站内文章，只读本地与示例内容。
 
 **重新构建产物**：
 
@@ -176,8 +176,7 @@ my-portfolio/
 │   │   │   ├── login/             # 后台登录页
 │   │   │   └── page.tsx           # 仪表盘（StatCard + RecentPostsTable）
 │   │   ├── api/
-│   │   │   ├── auth/[...nextauth]/route.ts  # NextAuth：GitHub Provider + 单账号白名单
-│   │   │   └── md-reader/          # 墨阅只读内容接口（info/tree/file/search/asset）
+│   │   │   └── auth/[...nextauth]/route.ts  # NextAuth：GitHub Provider + 单账号白名单
 │   │   ├── contact/               # 联系我
 │   │   ├── courses/               # 课程推荐
 │   │   ├── erp/                   # ERP 学习站
@@ -201,7 +200,6 @@ my-portfolio/
 │   │   ├── blog.ts                # Markdown 读取
 │   │   ├── courses.ts             # 课程数据
 │   │   ├── finance-biz.ts         # 业财融合主题元数据
-│   │   ├── md-reader-server.ts    # 墨阅只读内容接口的服务端逻辑（路径安全 + 目录树 + 检索）
 │   │   └── tools.ts               # 工具数据
 │   ├── types/
 │   │   └── next-auth.d.ts         # NextAuth session 类型扩展

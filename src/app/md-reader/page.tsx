@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "墨阅 · Markdown 阅读器",
   description:
-    "站内实战笔记的阅读模式：公式、流程图、告警块、双向链接全渲染；也能把本地 .md 文件夹拖进来直接读。",
+    "开箱即用的本地 Markdown 阅读器：内置示例文档库，拖本地 .md 文件夹进来直接读，公式、流程图、告警块全渲染。",
   keywords: ["Markdown阅读器", "墨阅", "本地Markdown", "KaTeX", "Mermaid", "财务老登学AI"],
 };
 
@@ -19,8 +19,8 @@ interface Feature {
 const FEATURES: Feature[] = [
   {
     icon: "📚",
-    title: "站内笔记直接读",
-    desc: "内容库以只读方式挂进来，24 篇实战笔记一棵目录树全展开，读完直接回正文继续练。",
+    title: "打开就有示例",
+    desc: "内置中英文示例文档库和架构图演示，不用准备任何文件，先摸清每个功能再上手。",
   },
   {
     icon: "📥",
@@ -38,7 +38,7 @@ const SHORTCUTS: { keys: string; action: string }[] = [
   { keys: "Ctrl / ⌘ + P", action: "快速切换文档" },
   { keys: "Ctrl / ⌘ + F", action: "文内查找" },
   { keys: "Ctrl / ⌘ + Shift + F", action: "全库检索" },
-  { keys: "Ctrl / ⌘ + S", action: "保存（只读模式下禁用）" },
+  { keys: "Ctrl / ⌘ + S", action: "保存（当前会话内存）" },
   { keys: "Esc", action: "退出专注模式" },
 ];
 
@@ -60,7 +60,7 @@ export default function MdReaderLanding() {
         <p className="text-lg text-[var(--ink-soft)] leading-relaxed max-w-2xl mb-10 animate-fade-in-up delay-200">
           一个开箱即用的本地 Markdown 阅读器，现在挂进了这个站。
           <span className="text-[var(--zinc-soft)]">
-            左边是站内 24 篇实战笔记，右边随时能把你自己的文件夹拖进来。
+            打开就是内置示例文档库，想读自己的东西，把文件夹拖进来就行。
           </span>
         </p>
 
@@ -115,12 +115,12 @@ export default function MdReaderLanding() {
           </div>
         </section>
 
-        {/* 只读说明 */}
+        {/* 本地优先说明 */}
         <section className="border-l-2 border-[var(--amber)] pl-4 text-sm text-[var(--ink-soft)] leading-relaxed">
-          <p className="font-medium text-[var(--ink)] mb-1">关于「只读」</p>
+          <p className="font-medium text-[var(--ink)] mb-1">文件不出本机</p>
           <p>
-            站点跑在无状态运行时上，文件系统只读，所以站内内容库只能读、不能存。
-            想改内容，回到 Git 仓库提交一次就够；本地拖进来的文件不受影响，可以随意编辑保存。
+            阅读器只处理你自己浏览器里的东西：拖进来的文件直接读本地盘，不上传、不外发；
+            改动只存在当前会话内存里，关掉页面就没了。要留下成果，自己另存为 HTML 或打印成 PDF。
           </p>
         </section>
       </div>

@@ -1,6 +1,5 @@
 import { searchTextLines } from './searchEngine.js';
 import { resolveRelativePath } from '../core/markdownEngine.js';
-import { API_BASE } from './apiBase.js';
 
 const MARKDOWN_EXT_RE = /\.(md|markdown|mdx|txt)$/i;
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', '.DS_Store', '.vscode', '.idea']);
@@ -388,7 +387,6 @@ export function createWorkspaceAdapter() {
   let mode = 'demo';
   let rootName = '示例文档库';
   let serverWritable = true;
-  let serverWatch = true;
 
   // In-memory store used by 'demo' and 'memory' modes
   const memoryFiles = new Map(); // relPath -> { content, mtime, size }
@@ -500,7 +498,7 @@ export function createWorkspaceAdapter() {
 
   async function getTree() {
     if (mode === 'server') {
-      return fetchJson(`${API_BASE}/tree`);
+      return fetchJson('/api/tree');
     }
 
     if (mode === 'fsa') {
@@ -544,7 +542,7 @@ export function createWorkspaceAdapter() {
       try {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 2500);
-        const res = await fetch(`${API_BASE}/info`, { signal: controller.signal });
+        const res = await fetch('/api/info', { signal: controller.signal });
         clearTimeout(timer);
         if (res.ok) {
           const info = await res.json();
@@ -553,9 +551,6 @@ export function createWorkspaceAdapter() {
             mode = 'server';
             rootName = info.rootName || 'Workspace';
             serverWritable = info.writable !== false;
-            // 服务端不支持文件监听时（SSE 常驻连接在无状态运行时上不可用）
-            // 明确关闭订阅，避免浏览器无限重连。
-            serverWatch = info.watchSupported !== false;
             return { mode, rootName, writable: serverWritable };
           }
         }
@@ -582,16 +577,10 @@ export function createWorkspaceAdapter() {
     return false;
   }
 
-  /** 服务端模式是否支持文件变更监听（SSE）；无状态运行时为 false */
-  function getWatchSupported() {
-    if (mode === 'server') return serverWatch;
-    return true;
-  }
-
   async function readFile(relPath) {
     const normPath = normalizePosixPath(relPath);
     if (mode === 'server') {
-      return fetchJson(`${API_BASE}/file?path=${encodeURIComponent(normPath)}`);
+      return fetchJson(`/api/file?path=${encodeURIComponent(normPath)}`);
     }
 
     if (mode === 'fsa') {
@@ -625,7 +614,7 @@ export function createWorkspaceAdapter() {
     const text = String(content ?? '');
 
     if (mode === 'server') {
-      return fetchJson(`${API_BASE}/file`, {
+      return fetchJson('/api/file', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ path: normPath, content: text }),
@@ -663,7 +652,7 @@ export function createWorkspaceAdapter() {
     const text = String(content ?? '');
 
     if (mode === 'server') {
-      return fetchJson(`${API_BASE}/file`, {
+      return fetchJson('/api/file', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ path: normPath, content: text }),
@@ -701,7 +690,7 @@ export function createWorkspaceAdapter() {
     const normPath = normalizePosixPath(relPath);
 
     if (mode === 'server') {
-      return fetchJson(`${API_BASE}/file?path=${encodeURIComponent(normPath)}`, {
+      return fetchJson(`/api/file?path=${encodeURIComponent(normPath)}`, {
         method: 'DELETE',
       });
     }
@@ -729,7 +718,7 @@ export function createWorkspaceAdapter() {
     const normNew = normalizePosixPath(newPath);
 
     if (mode === 'server') {
-      return fetchJson(`${API_BASE}/rename`, {
+      return fetchJson('/api/rename', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ oldPath: normOld, newPath: normNew }),
@@ -759,7 +748,7 @@ export function createWorkspaceAdapter() {
     const resolved = normalizePosixPath(resolveRelativePath(relSrc, docPath));
 
     if (mode === 'server') {
-      return `${API_BASE}/asset?path=${encodeURIComponent(resolved)}`;
+      return `/api/asset?path=${encodeURIComponent(resolved)}`;
     }
 
     // Check exact match in cached asset URLs (works for 'fsa', 'memory', 'demo')
@@ -973,8 +962,8 @@ export function createWorkspaceAdapter() {
   function subscribeWatch(cb) {
     if (typeof cb !== 'function') return () => {};
 
-    if (mode === 'server' && serverWatch && typeof EventSource !== 'undefined') {
-      const es = new EventSource(`${API_BASE}/watch`);
+    if (mode === 'server' && typeof EventSource !== 'undefined') {
+      const es = new EventSource('/api/watch');
       const handler = (ev) => {
         try {
           const payload = JSON.parse(ev.data);
@@ -1016,7 +1005,7 @@ export function createWorkspaceAdapter() {
     if (!q) return [];
 
     if (mode === 'server') {
-      const data = await fetchJson(`${API_BASE}/search?q=${encodeURIComponent(q)}`);
+      const data = await fetchJson(`/api/search?q=${encodeURIComponent(q)}`);
       return Array.isArray(data?.results) ? data.results : [];
     }
 
@@ -1059,7 +1048,6 @@ export function createWorkspaceAdapter() {
     getMode,
     getRootName,
     canWrite,
-    getWatchSupported,
     getTree,
     readFile,
     saveFile,
