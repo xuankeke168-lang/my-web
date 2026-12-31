@@ -179,7 +179,7 @@ npm run build
 npm run start
 
 # PL-300 题库数据复现
-python scripts/parse-pl300-html.py "C:/path/to/PowerBI_PL300_认证学习系统_互动题库.html"
+python scripts/parse-pl300-html.py "<你的下载目录>/PowerBI_PL300_认证学习系统_互动题库.html"
 
 # 业财融合数据复现
 python scripts/parse-yecai-html.py
